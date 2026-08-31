@@ -1,0 +1,14 @@
+name: ORION trusted enforcement acceptance
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  orion-fast:
+    name: orion-fast
+    permissions:
+      contents: read
+    uses: st-devl/orion/.github/workflows/orion-enforcement.yml@7b372429d848a3c98f2e9a851b469eb13dbbafce
