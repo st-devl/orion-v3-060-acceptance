@@ -12,3 +12,21 @@ jobs:
     permissions:
       contents: read
     uses: st-devl/orion/.github/workflows/orion-enforcement.yml@7b372429d848a3c98f2e9a851b469eb13dbbafce
+
+  orion-full-suite:
+    name: ORION full node test suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout published ORION validation commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: st-devl/orion
+          ref: 7b372429d848a3c98f2e9a851b469eb13dbbafce
+          path: orion
+          persist-credentials: false
+      - name: Run full node test suite
+        run: node --test
+        working-directory: orion
